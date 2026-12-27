@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Proof Mono and Proof Serif: OpenType typefaces annotating lexical cues in mathematical prose.">
+<title>Proof Mono &amp; Serif | Lexical annotation of mathematical proofs</title>
+<style>
+@font-face{font-family:"Proof Mono";src:url("fonts/ProofMono-v06.woff2") format("woff2"),url("fonts/ProofMono-v06.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Proof Serif";src:url("fonts/ProofSerif-v03.woff2") format("woff2"),url("fonts/ProofSerif-v03.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+:root{color-scheme:light dark;--bg:#fdfdfb;--ink:#22211e;--muted:#64625d;--link:#2457a6;--rule:#c9c6bd;--paper:#f5f4ef}
+*{box-sizing:border-box}
+html{scroll-padding-top:5.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.65 Georgia,"Times New Roman",serif}
+main,footer{width:min(100% - 2.5rem,47rem);margin-inline:auto}
+header{text-align:center;padding:1.8rem 0 1rem;border-bottom:1px solid var(--rule)}
+h1,h2,h3{line-height:1.3}
+h1{font-size:clamp(1.9rem,6vw,3.35rem);font-weight:400;letter-spacing:-.04em;margin:0}
+.title-mono{font-family:"Proof Mono",monospace;letter-spacing:-.055em}.title-serif{font-family:"Proof Serif",serif;letter-spacing:-.04em}.title-mono,.title-serif{font-feature-settings:"calt" 0;font-synthesis:none}
+.title-separator{font-size:.65em;color:var(--muted)}
+.source-links{font-size:.88rem;margin-top:.35rem}
+.subtitle{font-size:clamp(1.12rem,3vw,1.4rem);margin:.35rem auto 1rem;max-width:34rem}
+.metadata{font-size:.94rem;color:var(--muted);margin:.4rem 0}
+.downloads{display:flex;justify-content:center;gap:.6rem 1.4rem;flex-wrap:wrap;font-size:.95rem;margin:1.05rem 0 0}
+h2{font-size:1.5rem;font-weight:600;margin:2.8rem 0 .7rem}
+h3{font-size:1.13rem;margin:1.7rem 0 .4rem;font-weight:600}
+p{margin:.65rem 0 1rem}
+a{color:var(--link);text-underline-offset:.16em}
+a:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.abstract{margin:1.65rem 0 1.5rem;padding-inline:clamp(0rem,3vw,1.5rem)}
+.abstract h2{font-size:1.05rem;text-align:center;margin:0 0 .4rem}
+.abstract p{font-size:1rem;margin:0}
+.disclosure{margin:1.5rem 0 1.75rem;padding:0 clamp(0rem,3vw,1.5rem);font-size:1rem}
+.disclosure h2{font-size:1.05rem;margin:0 0 .4rem}
+.disclosure dl{margin:.4rem 0;display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.3rem 1rem}
+.disclosure dt{font-weight:600}
+.disclosure dd{margin:0}
+.contents{border-block:1px solid var(--rule);padding:.75rem 0;font-size:.95rem}
+.contents h2{font-size:1.05rem;margin:0 0 .35rem}
+.contents ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.22rem 1rem}
+.contents li{margin:0;min-width:0}.contents a{display:inline-block;text-decoration:none;color:var(--ink)}.contents a:hover{text-decoration:underline}
+@media(max-width:38rem){.disclosure dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.disclosure dd{margin-bottom:.5rem}}
+.small{font-size:.91rem;color:var(--muted)}
+.proof,.specimen,.tryline{font-family:"Proof Mono",monospace;font-weight:400;font-feature-settings:"calt" 1;font-palette:light;letter-spacing:normal;font-kerning:none;font-synthesis:none}
+.demo-heading{font-size:1.02rem;margin:.7rem 0 .35rem}
+.role-key{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:baseline;font: .85rem/1.5 Georgia,serif;margin:.65rem 0 .55rem}
+.role-key span{color:var(--cue-light);font-weight:600;white-space:nowrap}
+@media(prefers-color-scheme:dark){.role-key span{color:var(--cue-dark)}}
+.comparison{min-width:45rem}
+.comparison th:not(:first-child),.comparison td:not(:first-child){text-align:center}
+.comparison th{font-weight:600}
+.comparison td:first-child{min-width:9rem}
+.specimen{white-space:pre-wrap;font-size:1rem;line-height:1.65;margin:.6rem 0 1rem;padding:.3rem 0 .3rem 1.1rem;border-left:1px solid var(--rule);overflow-wrap:break-word}
+/* The selector stays within the specimen region and never obscures the implementation note. */
+.specimen-controls{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1.1rem;padding:.7rem 0;margin-top:.65rem;font-size:.95rem}
+.font-options{display:flex;align-items:center;gap:.15rem .8rem;flex-wrap:wrap;border:0;padding:0;margin:0;min-width:0}
+.font-options label,.color-option{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;white-space:nowrap}
+.font-choice,#annotation{accent-color:var(--link);width:1rem;height:1rem;margin:0;flex:none}
+.specimen-controls:has(#serif:checked) ~ .samples :is(.proof,.specimen,.tryline){font-family:"Proof Serif",serif;font-kerning:normal;font-size:1.18rem;line-height:1.7}
+.specimen-controls:has(#serif:checked) ~ .samples .statement .math{font-family:"Proof Serif",serif;font-kerning:normal;font-size:1.1em}
+.specimen-controls:has(#annotation:not(:checked)) ~ .samples :is(.proof,.specimen,.tryline){font-feature-settings:"calt" 0}
+@media(max-width:38rem){html{scroll-padding-top:6.7rem}.specimen-controls{padding:.6rem 0;gap:.3rem .8rem;font-size:.92rem}.font-options{gap:.7rem}}
+.proof,.tryline{display:block;width:100%;color:var(--ink);font-size:1.04rem;line-height:1.86;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.proof{min-height:4rem;cursor:text;border-left:1px solid var(--rule);padding:.2rem 0 .2rem 1.05rem;margin:.35rem 0 1rem;transition:background .12s}
+.proof:focus{background:var(--paper)}
+.tryline{border:1px solid var(--rule);background:transparent;padding:.6rem .75rem;border-radius:0;margin-top:.35rem}
+.statement{font-style:italic;overflow-wrap:anywhere;margin:.35rem 0 .8rem}
+.statement .math{font-family:"Proof Mono",monospace;font-feature-settings:"calt" 0;font-synthesis:none;font-style:normal;font-size:1.04em;line-height:1.6}
+.proof-label{font-style:italic;font-size:1rem;margin:.5rem 0 .2rem}
+article{margin:1.65rem 0 2.25rem}
+article h3{margin-bottom:.35rem}
+pre{font:.85rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow-x:auto;background:var(--paper);border-left:1px solid var(--rule);padding:.85rem 1rem;margin:.7rem 0 1.1rem}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em}
+pre code{font-size:inherit}
+table{border-collapse:collapse;width:100%;font-size:.94rem;border-block:1px solid var(--ink)}
+th,td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:1px solid var(--ink)}
+.table-scroll{overflow-x:auto}
+.swatch{display:inline-block;width:.72rem;height:.72rem;vertical-align:middle;margin-right:.4rem;border:1px solid var(--rule)}
+.approaches{font-size:.98rem;display:grid;grid-template-columns:minmax(7rem,10rem) minmax(0,1fr);gap:.5rem 1rem}.approaches dt{font-weight:600}.approaches dd{margin:0}@media(max-width:38rem){.approaches{grid-template-columns:1fr;gap:.15rem}.approaches dd{margin-bottom:.55rem}}
+#references ol{padding-left:1.5rem;font-size:.98rem}
+#references li{padding-left:.25rem;margin-bottom:.55rem;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:1rem 0 2.5rem;margin-top:2.7rem;font-size:.9rem;color:var(--muted)}
+@media(prefers-color-scheme:dark){:root{--ink:#eceae4;--bg:#181817;--link:#92baff;--muted:#bbb9b0;--rule:#55534e;--paper:#232320}.proof,.specimen,.tryline{font-palette:dark}}
+@media(max-width:38rem){body{font-size:1.02rem}main,footer{width:calc(100% - 1.8rem)}header{padding:1.35rem 0 .8rem}.proof,.specimen{padding-left:.7rem;font-size:1rem}.tryline{font-size:.91rem}.abstract{padding-inline:0}}
+@media print{body{font-size:11pt;background:white;color:black}main,footer{width:100%}header{padding-top:0}.downloads,.contents,.specimen-controls,label[for=tryline],.tryline{display:none}.proof{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<p class="small"><a href="index.html">Back to the specimen</a></p>
+<header>
+<h1><span class="title-mono">Proof Mono</span> <span class="title-separator">&amp;</span> <span class="title-serif">Serif</span></h1>
+<p class="subtitle">Lexical annotation of mathematical proofs with OpenType</p>
+<p class="metadata">Technical note · Mono 0.6 · Serif 0.3 · December 2026</p>
+
+</header>
+
+
+
+<div class="specimen-region">
+<div class="specimen-controls" aria-label="Specimen controls">
+  <fieldset class="font-options" aria-label="Typeface">
+    <label><input class="font-choice" type="radio" id="mono" name="proof-font" checked>Mono</label>
+    <label><input class="font-choice" type="radio" id="serif" name="proof-font">Serif</label>
+  </fieldset>
+  <label class="color-option"><input type="checkbox" id="annotation" checked>Color annotation</label>
+</div>
+<div class="samples">
+<div class="role-key" aria-label="Color key"><span style="--cue-light:#4652BD;--cue-dark:#A7B0FF">Assumptions</span><span style="--cue-light:#905C00;--cue-dark:#F1BD6A">Cases</span><span style="--cue-light:#487516;--cue-dark:#A3CC79">Objects / construction</span><span style="--cue-light:#82529D;--cue-dark:#D6A4EE">Goals</span><span style="--cue-light:#B33A58;--cue-dark:#FF99AD">Contradiction qualifier</span><span style="--cue-light:#00758B;--cue-dark:#66D5E9">Deductions</span><span style="--cue-light:#6A6A6A;--cue-dark:#B7B7B7">Justifications</span></div>
+<section id="structure-section">
+<h2 class="demo-heading">1. Lexical annotation</h2>
+<div class="specimen">Let x be arbitrary.
+Suppose P.
+To show Q, it suffices to prove R.
+Choose y such that R(y).
+In the first case, P holds.
+Thus Q.
+Suppose for contradiction that ¬Q.
+Contradiction. □</div>
+<p>Color marks local lexical cues, not logical scope or matching connectives. Goal markers distinguish backward reasoning from forward deductions. All seven proofs are editable; annotation is produced during font shaping. Select either typeface to compare the same text without resetting your edits.</p>
+<label for="tryline">Test sentence</label><input class="tryline" id="tryline" type="text" value="Let x be arbitrary. Assume P. Hence Q." spellcheck="false" autocapitalize="off" autocorrect="off">
+</section>
+<section class="abstract" aria-labelledby="abstract-title">
+<h2 id="abstract-title">Abstract</h2>
+<p>Proof Mono and Proof Serif are experimental typefaces for mathematical prose, available in monospaced and proportional forms. Inspired by structured approaches to proof writing <a href="#ref-velleman">[1]</a> and experiments in proof notation <a href="#ref-notes">[2]</a>, they mark lexical cues associated with six rhetorical roles through color glyph substitution. Recognition is lexical and local: OpenType rules annotate a finite vocabulary without modifying source text or requiring an external parser. Specimens from set theory, linear algebra and number theory illustrate the approach. An additional crimson qualifier distinguishes assumptions made for contradiction. Neither typeface detects proof structure, infers logical scope, or verifies validity.</p>
+<p class="small" style="margin-top:.8rem">Inspiration: <a href="https://blog.glyphdrawing.club/font-with-built-in-syntax-highlighting/">Font with Built-In Syntax Highlighting</a> (GlyphDrawing.Club), <a href="https://ohm.crnicholson.com/">Ohm</a> (resistor values rendered as glyphs), and <a href="https://tympanus.net/codrops/discover/slop-sans/">Slop Sans</a> (contextual phrase underlining).</p>
+</section>
+<div class="downloads"><a href="fonts/ProofMono-v06.ttf" download>Proof Mono (.ttf)</a><a href="fonts/ProofSerif-v03.ttf" download>Proof Serif (.ttf)</a></div><div class="downloads source-links"><a href="releases/ProofMono-v06-source.zip" download>Mono source</a><a href="releases/ProofSerif-v03-source.zip" download>Serif source</a></div>
+<nav class="contents" aria-labelledby="contents-title">
+<h2 id="contents-title">Contents</h2>
+<ol>
+<li><a href="#structure-section">1. Lexical annotation</a></li>
+<li><a href="#set-theory">2. Set theory</a></li>
+<li><a href="#linear-algebra">3. Linear algebra</a></li>
+<li><a href="#number-theory">4. Number theory</a></li>
+<li><a href="#implementation">5. Implementation</a></li>
+<li><a href="#usage">6. Usage and limitations</a></li>
+<li><a href="#related-approaches">7. Related approaches</a></li>
+<li><a href="#ai-disclosure">AI disclosure</a></li>
+<li><a href="#references">References</a></li>
+</ol>
+</nav>
+<section id="set-theory"><h2>2. Set theory</h2>
+<article id="prop-intersection"><h3>Proposition 1. Distributivity of intersection</h3><p class="statement">For all sets <span class="math">A, B, C</span>, <span class="math">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</span>.</p><p class="small">Adapted from <cite>Exploring notations for proofs</cite> <a href="#ref-notes">[2]</a>.</p><p class="proof-label">Proof.</p><div class="proof" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable proof of Distributivity of intersection" spellcheck="false" autocapitalize="off">Let x be arbitrary.
+
+(⊆) Suppose x ∈ A ∩ (B ∪ C). Then x ∈ A and either x ∈ B or x ∈ C. In the first case, x ∈ A ∩ B; in the second, x ∈ A ∩ C. Thus x ∈ (A ∩ B) ∪ (A ∩ C).
+
+(⊇) Suppose x ∈ (A ∩ B) ∪ (A ∩ C). Then x lies in A ∩ B or A ∩ C. In either case, x ∈ A and x ∈ B ∪ C. Hence x ∈ A ∩ (B ∪ C).
+
+The two inclusions give equality. □</div>
+</article>
+</section>
+<section id="linear-algebra"><h2>3. Linear algebra</h2>
+<article id="prop-kernel"><h3>Proposition 2. The kernel is a subspace</h3><p class="statement">If <span class="math">T: V → W</span> is linear, then <span class="math">ker T</span> is a subspace of <span class="math">V</span>.</p><p class="proof-label">Proof.</p><div class="proof" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable proof of The kernel is a subspace" spellcheck="false" autocapitalize="off">Let T: V → W be linear. To show that ker T is a subspace of V, it suffices to show that it contains 0 and is closed under linear combinations.
+
+Since T(0) = 0, we have 0 ∈ ker T. Let u, v ∈ ker T and let α, β be scalars. By linearity,
+T(αu + βv) = αT(u) + βT(v) = 0.
+
+Thus αu + βv ∈ ker T. Therefore ker T is a subspace of V. □</div>
+</article>
+<article id="prop-idempotent"><h3>Proposition 3. Decomposition by an idempotent</h3><p class="statement">If <span class="math">T: V → V</span> is linear and <span class="math">T² = T</span>, then <span class="math">V = ker T ⊕ im T</span>.</p><p class="proof-label">Proof.</p><div class="proof" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable proof of Decomposition by an idempotent" spellcheck="false" autocapitalize="off">Suppose T² = T. To show V = ker T ⊕ im T, it suffices to prove V = ker T + im T and ker T ∩ im T = {0}.
+
+Let v ∈ V be arbitrary. Define u = v − T(v) and w = T(v). By linearity, T(u) = T(v) − T²(v) = 0. Thus u ∈ ker T and w ∈ im T. Since v = u + w, we obtain V = ker T + im T.
+
+To prove the second claim, let z ∈ ker T ∩ im T. Choose x ∈ V such that z = T(x). Since z ∈ ker T, T(z) = 0. On the other hand, T(z) = T²(x) = T(x) = z. Hence z = 0. Since 0 belongs to both subspaces, their intersection is {0}. Therefore V = ker T ⊕ im T. □</div>
+</article>
+<article id="prop-eigenvectors"><h3>Proposition 4. Eigenvectors for distinct eigenvalues</h3><p class="statement">Eigenvectors for pairwise distinct eigenvalues are linearly independent.</p><p class="proof-label">Proof.</p><div class="proof" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable proof of Eigenvectors for distinct eigenvalues" spellcheck="false" autocapitalize="off">Let v₁, …, vₙ be eigenvectors of T with pairwise distinct eigenvalues λ₁, …, λₙ. We proceed by induction on n.
+
+Base case. If n = 1, then v₁ ≠ 0, so the single vector is linearly independent.
+
+Induction step. Assume the result for n − 1 eigenvectors. Suppose a₁v₁ + ⋯ + aₙvₙ = 0. Applying T − λₙI gives a linear relation among the first n − 1 vectors with coefficients aᵢ(λᵢ − λₙ).
+
+By the induction hypothesis, these vectors are linearly independent. Thus aᵢ(λᵢ − λₙ) = 0 for each i &lt; n. Since the eigenvalues are distinct, aᵢ = 0 for every i &lt; n. The original relation becomes aₙvₙ = 0. Since vₙ ≠ 0, we have aₙ = 0. Therefore the vectors are linearly independent. □</div>
+</article>
+</section>
+<section id="number-theory"><h2>4. Number theory</h2>
+<article id="lemma-euclid"><h3>Lemma 5. Euclid’s lemma</h3><p class="statement">If <span class="math">p</span> is prime and <span class="math">p ∣ ab</span>, then <span class="math">p ∣ a</span> or <span class="math">p ∣ b</span>.</p><p class="proof-label">Proof.</p><div class="proof" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable proof of Euclid’s lemma" spellcheck="false" autocapitalize="off">Let p be prime and let a, b ∈ ℤ. Assume p ∣ ab. If p ∣ a, then the desired disjunction holds. Otherwise, gcd(p, a) = 1 because p is prime.
+
+By Bézout&#x27;s identity, there exist integers r, s such that rp + sa = 1. Multiplying by b gives
+rpb + sab = b.
+
+Since p ∣ ab, both rpb and sab are divisible by p. Thus p ∣ b. Therefore p ∣ a or p ∣ b. □</div>
+</article>
+<article id="prop-primes"><h3>Proposition 6. Infinitely many primes</h3><p class="statement">There are infinitely many prime numbers.</p><p class="proof-label">Proof.</p><div class="proof" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable proof of Infinitely many primes" spellcheck="false" autocapitalize="off">Suppose for contradiction that there are only finitely many primes p₁, …, pₙ. Define N = p₁p₂⋯pₙ + 1. Since N &gt; 1, there exists a prime divisor q of N.
+
+By assumption, q = pᵢ for some i. Thus q divides p₁p₂⋯pₙ and q divides N. Consequently q divides their difference, namely 1. This is a contradiction because q is prime.
+
+Therefore there are infinitely many primes. □</div>
+</article>
+<article id="prop-divisibility"><h3>Proposition 7. Divisibility by three</h3><p class="statement">For every <span class="math">n ∈ ℕ</span>, <span class="math">3 ∣ (n³ − n)</span>.</p><p class="proof-label">Proof.</p><div class="proof" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable proof of Divisibility by three" spellcheck="false" autocapitalize="off">We proceed by induction.
+
+Base case. For n = 0, we have n³ − n = 0, so 3 divides n³ − n.
+
+Induction step. Let n ∈ ℕ be arbitrary. Assume 3 ∣ (n³ − n). To prove the next case, it suffices to show that 3 divides (n + 1)³ − (n + 1).
+
+We obtain
+(n + 1)³ − (n + 1) = (n³ − n) + 3n(n + 1).
+
+By the induction hypothesis, the first summand is divisible by 3. The second summand is also divisible by 3. Hence their sum is divisible by 3. By induction, the claim holds for every n ∈ ℕ. □</div>
+</article>
+</section>
+
+<p class="small">Verified renders of <a href="previews/idempotent-preview.png">the idempotent decomposition</a> and <a href="previews/euclid-lemma-preview.png">Euclid's lemma</a>; dark palette: <a href="previews/idempotent-dark-preview.png">idempotent decomposition</a> and <a href="previews/euclid-lemma-dark-preview.png">Euclid's lemma</a>.</p>
+<p class="small">Proof Serif renders: <a href="previews/serif-idempotent-preview.png">idempotent decomposition</a>, <a href="previews/serif-eigenvectors-preview.png">eigenvectors</a>; dark palette: <a href="previews/serif-idempotent-dark-preview.png">idempotent decomposition</a>, <a href="previews/serif-eigenvectors-dark-preview.png">eigenvectors</a>.</p>
+</div>
+</div>
+<section id="implementation">
+<h2>5. Implementation</h2>
+<p>The font uses OpenType glyph substitution (GSUB) to recognize complete words and short phrases, and color glyph layers (COLR) with color palettes (CPAL) to render them. No JavaScript or markup is needed around the highlighted words. See the OpenType specifications <a href="#ref-opentype">[3]</a>.</p>
+<h3 id="contextual-substitution">5.1. Contextual substitution</h3>
+<p>GSUB type 6 checks the local glyph sequence and its word boundaries. This extract from the generated feature source recognizes <code>Thus</code> as a deduction, without recognizing it inside a larger word. The apostrophe identifies each glyph to be replaced.</p>
+<pre><code>ignore sub @WORD T&#x27; h&#x27; u&#x27; s&#x27;, T&#x27; h&#x27; u&#x27; s&#x27; @WORD;
+sub T&#x27; lookup Color5 h&#x27; lookup Color5 u&#x27; lookup Color5 s&#x27; lookup Color5;</code></pre>
+<p><code>Color5</code> invokes a type 1 (single substitution) lookup, replacing each character glyph with a colored variant. These records are extracted from compiled Proof Mono; Proof Serif uses the same rules and palettes.</p>
+<pre><code>GSUB.lookup[5] (type 1)
+  T → T.pm.c5
+
+GSUB.lookup[7] (type 6)
+  contextual Structure rules</code></pre>
+<p>Neither font matches paired connectives. Proof Serif uses standard f ligatures after lexical substitution. Each color substitution preserves the original character sequence and glyph advances. Proof Mono uses a fixed width; Proof Serif retains the proportional widths and kerning of STIX Two Text <a href="#ref-stix">[4]</a>.</p>
+<h3 id="color-palettes">5.2. Color layers and palettes</h3>
+<p>COLR assigns a palette index to the outline of a glyph. CPAL supplies the corresponding light and dark colors. In version 0.6, assumptions use indigo, deductions use teal, and justifications such as “since”, “because”, and “by linearity” use grey. Goal markers identify backward reasoning; introductions and constructions share green. The words “for contradiction” use crimson, while “Suppose” remains indigo. Generic conjunctions, quantifier phrases, standalone “contradiction,” and proof completion marks remain uncolored.</p>
+<pre><code>COLR[T.pm.c5] = [(T, 5)]
+CPAL.light[5] = "#00758B"
+CPAL.dark[5] = "#66D5E9"</code></pre>
+<div class="table-scroll"><table><thead><tr><th>Index</th><th>Role</th><th>Light</th><th>Dark</th></tr></thead><tbody><tr><td>0</td><td>Givens / assumptions</td><td><span class="swatch" style="background:#4652BD"></span><code>#4652BD</code></td><td><span class="swatch" style="background:#A7B0FF"></span><code>#A7B0FF</code></td></tr><tr><td>1</td><td>Cases / logical alternatives</td><td><span class="swatch" style="background:#905C00"></span><code>#905C00</code></td><td><span class="swatch" style="background:#F1BD6A"></span><code>#F1BD6A</code></td></tr><tr><td>2</td><td>Object introduction / construction</td><td><span class="swatch" style="background:#487516"></span><code>#487516</code></td><td><span class="swatch" style="background:#A3CC79"></span><code>#A3CC79</code></td></tr><tr><td>3</td><td>Goals / backward reasoning</td><td><span class="swatch" style="background:#82529D"></span><code>#82529D</code></td><td><span class="swatch" style="background:#D6A4EE"></span><code>#D6A4EE</code></td></tr><tr><td>4</td><td>Assumption qualifier</td><td><span class="swatch" style="background:#B33A58"></span><code>#B33A58</code></td><td><span class="swatch" style="background:#FF99AD"></span><code>#FF99AD</code></td></tr><tr><td>5</td><td>Deductions / conclusions</td><td><span class="swatch" style="background:#00758B"></span><code>#00758B</code></td><td><span class="swatch" style="background:#66D5E9"></span><code>#66D5E9</code></td></tr><tr><td>6</td><td>Justifications / references</td><td><span class="swatch" style="background:#6A6A6A"></span><code>#6A6A6A</code></td><td><span class="swatch" style="background:#B7B7B7"></span><code>#B7B7B7</code></td></tr></tbody></table></div>
+<p><a href="fonts/ProofMono-table-extracts.json" download>Compiled table extracts (.json)</a> · <a href="fonts/ProofMono.fea" download>Generated feature source (.fea)</a></p>
+<p class="small">Proof Mono 0.6 comprises 3644 glyphs, 267 color variants, and 8 GSUB lookups. Proof Serif 0.3 comprises 4884 glyphs, 320 color variants, and 9 GSUB lookups. Serif retains proportional kerning and restores common f ligatures, including same-role colored variants.</p>
+<p><a href="fonts/ProofSerif.fea" download>Serif feature source (.fea)</a> · <a href="releases/ProofSerif-v03-source.zip" download>Serif build and regression tests (.zip)</a></p>
+</section>
+<section id="usage"><h2>6. Usage and limitations</h2><pre><code>@font-face {
+  font-family: "Proof Mono";
+  src: url("fonts/ProofMono-v06.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Proof Serif";
+  src: url("fonts/ProofSerif-v03.woff2") format("woff2");
+}
+.proof {
+  font-family: "Proof Mono", monospace;
+}
+.proof.serif {
+  font-family: "Proof Serif", serif;
+  font-kerning: normal;
+}
+@media (prefers-color-scheme: dark) {
+  .proof { font-palette: dark; }
+}</code></pre>
+<p>Contextual alternates are enabled by default; set <code>font-feature-settings: "calt" 0</code> to disable lexical annotation. The light palette is the default; the rule above selects the dark palette for dark mode.</p>
+<p>Webfonts are subset to Latin and Greek prose and mathematical character ranges: <a href="fonts/ProofMono-v06.woff2" download>Mono WOFF2 (98 KiB)</a>, <a href="fonts/ProofSerif-v03.woff2" download>Serif WOFF2 (129 KiB)</a>. Full TrueType downloads contain the complete fonts.</p>
+<h3 id="limitations">6.1. Limitations</h3><ul><li>The font recognizes a finite vocabulary. It does not understand or verify proofs.</li><li>A mathematical word may have another meaning in context.</li><li>A phrase split across shaping runs may not be fully colored.</li><li>Color glyph and contextual substitution support vary by rendering engine.</li></ul>
+<p class="small">Lexical regression tests, advance and subscript checks, the disabled feature test, and FreeType rendering of all seven proofs in both palettes passed. Both subset WOFF2 fonts passed shaping tests after decompression. Proof Serif also passed complete specimen glyph coverage, proportional advance equality with annotation enabled and disabled, and kerning checks. Browser compatibility remains device dependent.</p></section>
+<section id="related-approaches">
+<h2>7. Related approaches</h2>
+<p>A font is one of several places to put lexical annotation. Its advantage is that annotation travels with the typeface: a web page, a text field, or a native text editor needs no plugin, provided that it supports contextual alternates and color glyphs. Its cost is that the reader must be able to choose the font. It therefore primarily suits text one writes or publishes, not documents by others.</p>
+<p>The same approach has been used to highlight TeX syntax <a href="#ref-tex-font">[5]</a>. The table compares the proof fonts with other ways of annotating proofs.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable comparison table"><table class="comparison"><thead><tr><th scope="col">Capability</th><th scope="col">Proof fonts</th><th scope="col">Browser extension</th><th scope="col">Editor grammar</th><th scope="col">LaTeX macros</th><th scope="col">Custom PDF viewer</th><th scope="col">LLM annotator</th></tr></thead><tbody><tr><th scope="row">Native text editors</th><td>◐</td><td>✗</td><td>◐</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><th scope="row">One’s own web pages</th><td>✓</td><td>◐</td><td>✗</td><td>✗</td><td>✗</td><td>○</td></tr><tr><th scope="row">Web pages by others</th><td>✗</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>○</td></tr><tr><th scope="row">New PDFs</th><td>◐</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td><td>○</td></tr><tr><th scope="row">Existing PDFs</th><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td>○</td></tr><tr><th scope="row">Annotates while writing</th><td>✓</td><td>✗</td><td>✓</td><td>◐</td><td>✗</td><td>◐</td></tr><tr><th scope="row">Needs no added markup</th><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Separates cues from ordinary English</th><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td><td>◐</td></tr><tr><th scope="row">Represents logical scope</th><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td><td>◐</td></tr><tr><th scope="row">Deterministic</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><th scope="row">Works offline</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>○</td></tr></tbody></table></div>
+<p class="small">✓ yes · ◐ partly, or depending on the application · ○ only with an additional component · ✗ no. The extension, grammar, and viewer are assumed to use a word list like these fonts. The ratings are conceptual assessments, not measurements. For new PDFs, support depends on font embedding and the renderer; deterministic rules do not imply semantic correctness.</p>
+<p>The font, extension, grammar, and word-list viewer share a limit: they match cues without interpreting them. Representing scope requires explicit author markup or a system that infers it. Language models have been used to extract dependency graphs from written proofs <a href="#ref-proofflow">[6]</a>, but their output must be checked.</p>
+<h3>7.1. Beyond lexical annotation</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable comparison table"><table class="comparison"><thead><tr><th scope="col">Capability</th><th scope="col">LLM annotator</th><th scope="col">ProofFlow</th><th scope="col">Explorable Theorems</th><th scope="col">Proofscape</th><th scope="col">Naproche</th><th scope="col">Verbose Lean / Waterproof</th></tr></thead><tbody><tr><th scope="row">Takes ordinary proofs</th><td>✓</td><td>✓</td><td>◐</td><td>○</td><td>✗</td><td>✗</td></tr><tr><th scope="row">Finds or represents structure</th><td>◐</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Checks validity</th><td>✗</td><td>◐</td><td>◐</td><td>✗</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Built for reading</th><td>✓</td><td>✗</td><td>✓</td><td>✓</td><td>◐</td><td>◐</td></tr><tr><th scope="row">Uses an LLM</th><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr></tbody></table></div>
+<p class="small">Same key as above. “Checks validity” means verification within the respective formal or controlled language, not of arbitrary original prose. Ratings are approximate assessments of these approaches.</p>
+<dl class="approaches">
+<dt>ProofFlow <a href="#ref-proofflow">[6]</a></dt><dd>Extracts dependencies from a natural-language proof and attempts to formalize the steps in Lean.</dd>
+<dt>Explorable Theorems / Explorable Proofs <a href="#ref-explorable">[7]</a></dt><dd>Connects written proofs to Lean representations so readers can inspect dependencies and run examples or counterexamples.</dd>
+<dt>Proofscape <a href="#ref-proofscape">[8]</a></dt><dd>Interactive argument maps for informal proofs, with assertions, assumptions and definitions represented explicitly.</dd>
+<dt>Naproche <a href="#ref-naproche">[9]</a></dt><dd>Verifies proofs in a controlled language designed to resemble mathematical prose.</dd>
+<dt>Verbose Lean / Waterproof <a href="#ref-waterproof">[10]</a></dt><dd>Educational proof interfaces use language closer to textbook proofs; checking still requires formal syntax.</dd>
+</dl>
+<p>These examples suggest a potential next step: an interface showing assumptions and their proposed scope in the margin of a selected proof. Such annotations would require checking, and are outside the scope of this font.</p>
+<p>Additional annotation is not necessarily an improvement. ScholarPhi <a href="#ref-scholarphi">[11]</a> is a precedent for empirical study of augmented scientific reading. Compare proof comprehension and reading time with and without annotation before drawing conclusions about benefit.</p>
+</section>
+
+<section class="disclosure" id="ai-disclosure" aria-labelledby="disclosure-title">
+<h2 id="disclosure-title">AI disclosure and contributions</h2>
+<dl>
+<dt>Concept and direction</dt><dd>Dani: project concept, scope, selection of proof examples, decisions about which lexical cues to highlight, and iterative feedback on the design.</dd>
+<dt>Font implementation</dt><dd>GPT-6.2 Sol (OpenAI): generated and implemented Proof Mono (DejaVu Sans Mono) and Proof Serif (STIX Two Text with additional STIX Two Math glyphs).</dd>
+<dt>Website</dt><dd>GPT-6.2 Sol (OpenAI): generated the page, layout, and explanatory material under Dani’s direction.</dd>
+</dl>
+</section>
+<section id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-velleman">Velleman, D. J. <cite>How to Prove It: A Structured Approach.</cite> 3rd ed., Cambridge University Press, 2019.</li>
+<li id="ref-notes"><cite><a href="https://cb341.dev/math-writeups/exploring-notations-for-proofs.pdf">Exploring notations for proofs.</a></cite> Mathematical writeup, cb341.dev.</li>
+<li id="ref-opentype">Microsoft. <cite>OpenType specification.</cite> <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/gsub">GSUB</a>, <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/colr">COLR</a>, and <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/cpal">CPAL</a> tables.</li>
+<li id="ref-stix">STIX Fonts Project. <cite><a href="https://github.com/stipub/stixfonts">STIX Two Text and STIX Two Math</a>.</cite> SIL Open Font License 1.1.</li>
+<li id="ref-tex-font">Rajeesh, K. V., and Radhakrishnan, C. V. <cite><a href="https://tug.org/tug2025/preprints/rajeesh-colorfont-syntax.pdf">An OpenType font with built-in TeX syntax highlighting.</a></cite> TUG 2025 preprint.</li>
+<li id="ref-proofflow">Cabral, R., et al. <cite><a href="https://arxiv.org/abs/2510.15981">ProofFlow: A Dependency Graph Approach to Faithful Proof Autoformalization.</a></cite> arXiv:2510.15981, 2025.</li>
+<li id="ref-explorable">Kambhamettu, H., et al. <cite><a href="https://arxiv.org/abs/2604.02598">Making Written Theorems Explorable by Grounding Them in Formal Representations.</a></cite> arXiv:2604.02598, 2026.</li>
+<li id="ref-proofscape">Kieffer, S. <cite><a href="https://research.monash.edu/en/publications/argument-mapping-for-mathematics-in-proofscape/">Argument Mapping for Mathematics in Proofscape.</a></cite> 2014. <a href="https://docs.proofscape.org/en/stable/">Project documentation.</a></li>
+<li id="ref-naproche"><cite><a href="https://naproche.github.io/">Naproche.</a></cite> Project documentation.</li>
+<li id="ref-waterproof"><cite><a href="https://cgi.cse.unsw.edu.au/~eptcs/paper.cgi?thedu23.7.pdf=">Waterproof: Educational Software for Learning.</a></cite> Theorem proving in education, 2023. See also <a href="https://arxiv.org/abs/2606.17581">Visored</a> for related controlled-language provers.</li>
+<li id="ref-scholarphi">Head, A., et al. <cite><a href="https://arxiv.org/abs/2009.14237">Augmenting Scientific Papers with Just-in-Time, Position-Sensitive Definitions of Terms and Symbols.</a></cite> ScholarPhi, 2021.</li>
+</ol>
+</section>
+</main>
+<footer><a href="https://cb341.dev/">cb341.dev</a> · <a href="licenses/LICENSE-DejaVu.txt">Mono license</a> · <a href="licenses/OFL-STIX.txt">Serif license</a> · <a href="licenses/OFL-STIX-Math.txt">Math source license</a></footer>
+</body></html>

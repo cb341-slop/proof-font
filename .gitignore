@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+src/font-src/ProofMono-v06.ttf
+src/font-src/ProofMono-v06.fea
+src/serif-src/ProofSerif-v03.ttf
+src/serif-src/ProofSerif.fea
+src/*/*-preview.png

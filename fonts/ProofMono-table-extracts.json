@@ -1,0 +1,76 @@
+{
+  "font": "Proof Mono",
+  "version": "Version 0.6",
+  "glyphCount": 3644,
+  "GSUB": {
+    "features": [
+      {
+        "tag": "calt",
+        "lookupIndices": [
+          7
+        ]
+      }
+    ],
+    "lookupTypes": {
+      "1": 7,
+      "6": 1
+    },
+    "examples": [
+      {
+        "lookup": 0,
+        "type": 1,
+        "input": "I",
+        "output": "I.pm.c0"
+      },
+      {
+        "lookup": 2,
+        "type": 1,
+        "input": "L",
+        "output": "L.pm.c2"
+      },
+      {
+        "lookup": 5,
+        "type": 1,
+        "input": "T",
+        "output": "T.pm.c5"
+      },
+      {
+        "lookup": 6,
+        "type": 1,
+        "input": "D",
+        "output": "D.pm.c6"
+      }
+    ]
+  },
+  "COLR": {
+    "version": 0,
+    "records": 267,
+    "example": [
+      {
+        "glyph": "T.pm.c5",
+        "layer": "T",
+        "paletteIndex": 5
+      }
+    ]
+  },
+  "CPAL": {
+    "light": [
+      "#4652BD",
+      "#905C00",
+      "#487516",
+      "#82529D",
+      "#B33A58",
+      "#00758B",
+      "#6A6A6A"
+    ],
+    "dark": [
+      "#A7B0FF",
+      "#F1BD6A",
+      "#A3CC79",
+      "#D6A4EE",
+      "#FF99AD",
+      "#66D5E9",
+      "#B7B7B7"
+    ]
+  }
+}

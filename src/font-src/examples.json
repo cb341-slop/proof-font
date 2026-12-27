@@ -1,0 +1,52 @@
+[
+  {
+    "id": "distributivity",
+    "subject": "Set theory",
+    "title": "Distributivity of intersection",
+    "statement": "For all sets A, B, C, A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).",
+    "source": "compact-proof.txt",
+    "text": "Let x be arbitrary.\n\n(⊆) Suppose x ∈ A ∩ (B ∪ C). Then x ∈ A and either x ∈ B or x ∈ C. In the first case, x ∈ A ∩ B; in the second, x ∈ A ∩ C. Thus x ∈ (A ∩ B) ∪ (A ∩ C).\n\n(⊇) Suppose x ∈ (A ∩ B) ∪ (A ∩ C). Then x lies in A ∩ B or A ∩ C. In either case, x ∈ A and x ∈ B ∪ C. Hence x ∈ A ∩ (B ∪ C).\n\nThe two inclusions give equality. □"
+  },
+  {
+    "id": "kernel",
+    "subject": "Linear algebra",
+    "title": "The kernel is a subspace",
+    "statement": "If T: V → W is linear, then ker T is a subspace of V.",
+    "text": "Let T: V → W be linear. To show that ker T is a subspace of V, it suffices to show that it contains 0 and is closed under linear combinations.\n\nSince T(0) = 0, we have 0 ∈ ker T. Let u, v ∈ ker T and let α, β be scalars. By linearity,\nT(αu + βv) = αT(u) + βT(v) = 0.\n\nThus αu + βv ∈ ker T. Therefore ker T is a subspace of V. □"
+  },
+  {
+    "id": "idempotent",
+    "subject": "Linear algebra",
+    "title": "Decomposition by an idempotent",
+    "statement": "If T: V → V is linear and T² = T, then V = ker T ⊕ im T.",
+    "text": "Suppose T² = T. To show V = ker T ⊕ im T, it suffices to prove V = ker T + im T and ker T ∩ im T = {0}.\n\nLet v ∈ V be arbitrary. Define u = v − T(v) and w = T(v). By linearity, T(u) = T(v) − T²(v) = 0. Thus u ∈ ker T and w ∈ im T. Since v = u + w, we obtain V = ker T + im T.\n\nTo prove the second claim, let z ∈ ker T ∩ im T. Choose x ∈ V such that z = T(x). Since z ∈ ker T, T(z) = 0. On the other hand, T(z) = T²(x) = T(x) = z. Hence z = 0. Since 0 belongs to both subspaces, their intersection is {0}. Therefore V = ker T ⊕ im T. □"
+  },
+  {
+    "id": "eigenvectors",
+    "subject": "Linear algebra",
+    "title": "Eigenvectors for distinct eigenvalues",
+    "statement": "Eigenvectors for pairwise distinct eigenvalues are linearly independent.",
+    "text": "Let v₁, …, vₙ be eigenvectors of T with pairwise distinct eigenvalues λ₁, …, λₙ. We proceed by induction on n.\n\nBase case. If n = 1, then v₁ ≠ 0, so the single vector is linearly independent.\n\nInduction step. Assume the result for n − 1 eigenvectors. Suppose a₁v₁ + ⋯ + aₙvₙ = 0. Applying T − λₙI gives a linear relation among the first n − 1 vectors with coefficients aᵢ(λᵢ − λₙ).\n\nBy the induction hypothesis, these vectors are linearly independent. Thus aᵢ(λᵢ − λₙ) = 0 for each i < n. Since the eigenvalues are distinct, aᵢ = 0 for every i < n. The original relation becomes aₙvₙ = 0. Since vₙ ≠ 0, we have aₙ = 0. Therefore the vectors are linearly independent. □"
+  },
+  {
+    "id": "euclid-lemma",
+    "subject": "Number theory",
+    "title": "Euclid’s lemma",
+    "statement": "If p is prime and p ∣ ab, then p ∣ a or p ∣ b.",
+    "text": "Let p be prime and let a, b ∈ ℤ. Assume p ∣ ab. If p ∣ a, then the desired disjunction holds. Otherwise, gcd(p, a) = 1 because p is prime.\n\nBy Bézout's identity, there exist integers r, s such that rp + sa = 1. Multiplying by b gives\nrpb + sab = b.\n\nSince p ∣ ab, both rpb and sab are divisible by p. Thus p ∣ b. Therefore p ∣ a or p ∣ b. □"
+  },
+  {
+    "id": "infinitely-many-primes",
+    "subject": "Number theory",
+    "title": "Infinitely many primes",
+    "statement": "There are infinitely many prime numbers.",
+    "text": "Suppose for contradiction that there are only finitely many primes p₁, …, pₙ. Define N = p₁p₂⋯pₙ + 1. Since N > 1, there exists a prime divisor q of N.\n\nBy assumption, q = pᵢ for some i. Thus q divides p₁p₂⋯pₙ and q divides N. Consequently q divides their difference, namely 1. This is a contradiction because q is prime.\n\nTherefore there are infinitely many primes. □"
+  },
+  {
+    "id": "divisibility",
+    "subject": "Number theory",
+    "title": "Divisibility by three",
+    "statement": "For every n ∈ ℕ, 3 ∣ (n³ − n).",
+    "text": "We proceed by induction.\n\nBase case. For n = 0, we have n³ − n = 0, so 3 divides n³ − n.\n\nInduction step. Let n ∈ ℕ be arbitrary. Assume 3 ∣ (n³ − n). To prove the next case, it suffices to show that 3 divides (n + 1)³ − (n + 1).\n\nWe obtain\n(n + 1)³ − (n + 1) = (n³ − n) + 3n(n + 1).\n\nBy the induction hypothesis, the first summand is divisible by 3. The second summand is also divisible by 3. Hence their sum is divisible by 3. By induction, the claim holds for every n ∈ ℕ. □"
+  }
+]

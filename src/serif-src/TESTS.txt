@@ -1,0 +1,118 @@
+PASS 'If P, then Q.' [0, 5]
+PASS 'if P' [0]
+PASS 'then Q' [5]
+PASS 'Thus P; hence Q.' [5]
+PASS 'Conversely, either case gives P and Q.' [1]
+PASS 'This proves P (D5, D6, R6, R7a, R7b, R13). □' [5, 6]
+PASS 'Let x be arbitrary. There exists y such that P.' [2]
+PASS 'gift candy theory elsewhere' []
+PASS 'Suppose for contradiction P, a contradiction.' [0, 4]
+PASS 'D5x R7ab AR7a' []
+PASS 'To prove P, it suffices to show Q.' [3]
+PASS 'By definition, we obtain P.' [6]
+PASS 'Base case. Induction step.' [1]
+PASS 'By the induction hypothesis, P.' [6]
+PASS 'If and only if' [0]
+PASS 'Set A is a subset of B.' []
+PASS 'Choose a witness.' [2]
+PASS 'Since P, Q because R.' [6]
+PASS 'Suppose P.' [0]
+PASS 'By linearity, P.' [6]
+PASS 'and both on the other hand for every for each for all we obtain we have' []
+PASS 'In both cases, P.' [1]
+PASS 'If and only if' [0]
+PASS 'We have P. We obtain Q.' []
+PASS 'Let p be prime and let a, b.' [2]
+PASS 'Either P or Q.' [1]
+PASS 'p\xa0∣\xa0a' []
+PASS 'v₁ λₙ aᵢ' []
+PASS 'Since T(0) = 0, we have 0 ∈ ker T.' [6]
+PASS feature disabled
+PASS exact cue colors and uncolored false positives
+PASS split assumption and qualifier; end marks uncolored
+PASS full specimen coverage and identical highlighted/unhighlighted advances distributivity
+PASS full specimen coverage and identical highlighted/unhighlighted advances kernel
+PASS full specimen coverage and identical highlighted/unhighlighted advances idempotent
+PASS full specimen coverage and identical highlighted/unhighlighted advances eigenvectors
+PASS full specimen coverage and identical highlighted/unhighlighted advances euclid-lemma
+PASS full specimen coverage and identical highlighted/unhighlighted advances infinitely-many-primes
+PASS full specimen coverage and identical highlighted/unhighlighted advances divisibility
+PASS kerning 'AV' 1398 1298 1298
+PASS kerning 'To' 1117 1047 1047
+PASS kerning 'To prove' 3728 3643 3643
+PASS kerning 'Suppose P. Thus Q.' 8167 8017 8017
+PASS kerning 'Let x be arbitrary.' 7484 7394 7394
+PASS genuine proportional advances and GPOS kerning
+PASS standard ligature suffices ['s', 'u', 'f_f_i', 'c', 'e', 's']
+PASS standard ligature first ['f_i', 'r', 's', 't']
+PASS standard ligature finite ['f_i', 'n', 'i', 't', 'e']
+PASS standard ligature difficult ['d', 'i', 'f_f_i', 'c', 'u', 'l', 't']
+PASS standard ligature define ['d.proof.c2', 'e.proof.c2', 'f_i.proof.c2', 'n.proof.c2', 'e.proof.c2']
+PASS same-role colored ligature
+PASS serif raster distributivity palette 0 roles [0, 1, 2, 5]
+PASS serif raster kernel palette 0 roles [2, 3, 5, 6]
+PASS serif raster idempotent palette 0 roles [0, 2, 3, 5, 6]
+PASS serif raster eigenvectors palette 0 roles [0, 1, 2, 5, 6]
+PASS serif raster euclid-lemma palette 0 roles [0, 1, 2, 5, 6]
+PASS serif raster infinitely-many-primes palette 0 roles [0, 2, 4, 5, 6]
+PASS serif raster divisibility palette 0 roles [0, 1, 2, 3, 5, 6]
+PASS serif raster distributivity palette 1 roles [0, 1, 2, 5]
+PASS serif raster kernel palette 1 roles [2, 3, 5, 6]
+PASS serif raster idempotent palette 1 roles [0, 2, 3, 5, 6]
+PASS serif raster eigenvectors palette 1 roles [0, 1, 2, 5, 6]
+PASS serif raster euclid-lemma palette 1 roles [0, 1, 2, 5, 6]
+PASS serif raster infinitely-many-primes palette 1 roles [0, 2, 4, 5, 6]
+PASS serif raster divisibility palette 1 roles [0, 1, 2, 3, 5, 6]
+
+WOFF2 subset tests:
+PASS 'If P, then Q.' [0, 5]
+PASS 'if P' [0]
+PASS 'then Q' [5]
+PASS 'Thus P; hence Q.' [5]
+PASS 'Conversely, either case gives P and Q.' [1]
+PASS 'This proves P (D5, D6, R6, R7a, R7b, R13). □' [5, 6]
+PASS 'Let x be arbitrary. There exists y such that P.' [2]
+PASS 'gift candy theory elsewhere' []
+PASS 'Suppose for contradiction P, a contradiction.' [0, 4]
+PASS 'D5x R7ab AR7a' []
+PASS 'To prove P, it suffices to show Q.' [3]
+PASS 'By definition, we obtain P.' [6]
+PASS 'Base case. Induction step.' [1]
+PASS 'By the induction hypothesis, P.' [6]
+PASS 'If and only if' [0]
+PASS 'Set A is a subset of B.' []
+PASS 'Choose a witness.' [2]
+PASS 'Since P, Q because R.' [6]
+PASS 'Suppose P.' [0]
+PASS 'By linearity, P.' [6]
+PASS 'and both on the other hand for every for each for all we obtain we have' []
+PASS 'In both cases, P.' [1]
+PASS 'If and only if' [0]
+PASS 'We have P. We obtain Q.' []
+PASS 'Let p be prime and let a, b.' [2]
+PASS 'Either P or Q.' [1]
+PASS 'p\xa0∣\xa0a' []
+PASS 'v₁ λₙ aᵢ' []
+PASS 'Since T(0) = 0, we have 0 ∈ ker T.' [6]
+PASS feature disabled
+PASS exact cue colors and uncolored false positives
+PASS split assumption and qualifier; end marks uncolored
+PASS full specimen coverage and identical highlighted/unhighlighted advances distributivity
+PASS full specimen coverage and identical highlighted/unhighlighted advances kernel
+PASS full specimen coverage and identical highlighted/unhighlighted advances idempotent
+PASS full specimen coverage and identical highlighted/unhighlighted advances eigenvectors
+PASS full specimen coverage and identical highlighted/unhighlighted advances euclid-lemma
+PASS full specimen coverage and identical highlighted/unhighlighted advances infinitely-many-primes
+PASS full specimen coverage and identical highlighted/unhighlighted advances divisibility
+PASS kerning 'AV' 1398 1298 1298
+PASS kerning 'To' 1117 1047 1047
+PASS kerning 'To prove' 3728 3643 3643
+PASS kerning 'Suppose P. Thus Q.' 8167 8017 8017
+PASS kerning 'Let x be arbitrary.' 7484 7394 7394
+PASS genuine proportional advances and GPOS kerning
+PASS standard ligature suffices ['s', 'u', 'f_f_i', 'c', 'e', 's']
+PASS standard ligature first ['f_i', 'r', 's', 't']
+PASS standard ligature finite ['f_i', 'n', 'i', 't', 'e']
+PASS standard ligature difficult ['d', 'i', 'f_f_i', 'c', 'u', 'l', 't']
+PASS standard ligature define ['d.proof.c2', 'e.proof.c2', 'f_i.proof.c2', 'n.proof.c2', 'e.proof.c2']
+PASS same-role colored ligature
