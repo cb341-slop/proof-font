@@ -37,7 +37,7 @@ Contextual glyph substitutions recognize a finite vocabulary. Color glyph layers
 
 The fonts do not infer logical scope, distinguish every use of a word, or verify mathematical arguments. Rendering depends on the application's support for OpenType contextual alternates and color fonts.
 
-[Generated Mono rules](fonts/ProofMono.fea) · [Generated Serif rules](fonts/ProofSerif.fea)
+[Generated Mono rules](https://raw.githubusercontent.com/cb341-slop/proof-font/master/fonts/ProofMono.fea) · [Generated Serif rules](https://raw.githubusercontent.com/cb341-slop/proof-font/master/fonts/ProofSerif.fea)
 
 ![Proof Serif specimen](previews/serif-idempotent-preview.png)
 
@@ -59,8 +59,11 @@ The original typefaces, generation scripts, test cases, and license notices are 
 - Concept, scope, cue selection, proof selection, and design direction: [Dani](https://cb341.dev/).
 - Font generation and implementation: GPT-6.2 Sol (OpenAI).
 - Minimal page draft: Claude; adaptation and technical note: GPT-6.2 Sol.
+- Social preview and link updates by Codex (OpenAI).
 
 Inspired by [Font with Built-In Syntax Highlighting](https://blog.glyphdrawing.club/font-with-built-in-syntax-highlighting/), [Ohm](https://ohm.crnicholson.com/), [Slop Sans](https://tympanus.net/codrops/discover/slop-sans/), and [Exploring notations for proofs](https://cb341.dev/math-writeups/exploring-notations-for-proofs.pdf).
+
+Specimen design inspired by [Geist Mono](https://vercel.com/font) by Vercel.
 
 ## Licenses
 
