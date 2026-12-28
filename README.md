@@ -5,7 +5,7 @@ Syntax highlighting for mathematical proofs. It is just a font. Well, two.
 
 Proof Mono and Proof Serif are experimental typefaces that annotate lexical cues in mathematical prose using OpenType. Words such as “suppose”, “let”, “since”, and “thus” are colored directly by the font. No parser, JavaScript, or additional markup is required.
 
-[Demo](https://cb341-slop.github.io/proof-fonts/) · [Technical note](https://cb341-slop.github.io/proof-fonts/technical.html)
+[Demo](https://cb341-slop.github.io/proof-font/) · [Technical note](https://cb341-slop.github.io/proof-font/technical.html)
 
 ## Fonts
 
@@ -61,9 +61,7 @@ The original typefaces, generation scripts, test cases, and license notices are 
 - Minimal page draft: Claude; adaptation and technical note: GPT-6.2 Sol.
 - Social preview and link updates by Codex (OpenAI).
 
-Inspired by [Font with Built-In Syntax Highlighting](https://blog.glyphdrawing.club/font-with-built-in-syntax-highlighting/), [Ohm](https://ohm.crnicholson.com/), [Slop Sans](https://tympanus.net/codrops/discover/slop-sans/), and [Exploring notations for proofs](https://cb341.dev/math-writeups/exploring-notations-for-proofs.pdf).
-
-Specimen design inspired by [Geist Mono](https://vercel.com/font) by Vercel.
+Primarily inspired by [Geist Mono Highlight](https://tympanus.net/codrops/discover/geist-mono-highlight/), with additional inspiration from [Font with Built-In Syntax Highlighting](https://blog.glyphdrawing.club/font-with-built-in-syntax-highlighting/), [Ohm](https://ohm.crnicholson.com/), [Slop Sans](https://tympanus.net/codrops/discover/slop-sans/), and [Exploring notations for proofs](https://cb341.dev/math-writeups/exploring-notations-for-proofs.pdf).
 
 ## Licenses
 
