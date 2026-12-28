@@ -1,0 +1,158 @@
+/* Shared page styles, with layout assistance by Codex (OpenAI). */
+@font-face {
+  font-family: "Proof Mono";
+  src: url("fonts/ProofMono-v06.woff2") format("woff2"), url("fonts/ProofMono-v06.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Proof Serif";
+  src: url("fonts/ProofSerif-v03.woff2") format("woff2"), url("fonts/ProofSerif-v03.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  scrollbar-gutter: stable;
+  --bg: #fff;
+  --ink: #222;
+  --muted: #666;
+  --link: #2457a6;
+  --rule: #ccc;
+  --paper: #f6f6f6;
+}
+
+* { box-sizing: border-box; }
+body {
+  max-width: 40rem;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.1rem/1.6 Georgia, serif;
+  --proof-family: "Proof Mono", monospace;
+  --proof-size: 1rem;
+  --proof-kerning: none;
+  --math-size: 1.04em;
+  --annotation: 1;
+}
+h1 {
+  font: clamp(1.7rem, 5vw, 2.2rem) "Proof Mono", monospace;
+  font-feature-settings: "calt" 0;
+  font-synthesis: none;
+  margin: 0;
+}
+h1 span { font-family: "Proof Serif", serif; }
+h2 { font-size: 1.1rem; margin-top: 2rem; }
+h3 { font-size: 1rem; }
+a { color: var(--link); text-underline-offset: .12em; }
+a:focus-visible, input:focus-visible, [contenteditable]:focus-visible, .table-scroll:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.small { font-size: .91rem; color: var(--muted); }
+
+.controls {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--rule);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem 1.2rem;
+}
+.font-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .8rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.controls label { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+.controls input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--link); }
+
+body:has(#serif:checked), .layout-mirror[data-font="serif"] {
+  --proof-family: "Proof Serif", serif;
+  --proof-size: 1.2rem;
+  --proof-kerning: normal;
+  --math-size: 1.1em;
+}
+.layout-mirror[data-font="mono"] {
+  --proof-family: "Proof Mono", monospace;
+  --proof-size: 1rem;
+  --proof-kerning: none;
+  --math-size: 1.04em;
+}
+body:has(#color:not(:checked)), .layout-mirror[data-color="off"] { --annotation: 0; }
+.layout-mirror[data-color="on"] { --annotation: 1; }
+
+.proof, .specimen, .tryline {
+  font-family: var(--proof-family);
+  font-size: var(--proof-size);
+  font-weight: 400;
+  font-kerning: var(--proof-kerning);
+  font-feature-settings: "calt" var(--annotation);
+  font-synthesis: none;
+  font-palette: light;
+  line-height: 1.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.proof, .specimen {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+}
+.proof { cursor: text; }
+.tryline {
+  display: block;
+  width: 100%;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: .6rem .75rem;
+  margin-top: .35rem;
+}
+.statement .math {
+  font-family: var(--proof-family);
+  font-size: var(--math-size);
+  font-kerning: var(--proof-kerning);
+  font-feature-settings: "calt" 0;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+/* Invisible copies reserve the largest height across the typeface and color options. */
+.stable-sample { display: grid; grid-template-columns: minmax(0, 1fr); }
+.stable-sample > * { grid-area: 1 / 1; min-width: 0; }
+.stable-sample:has(> .proof, > .specimen) { margin: 1rem 0 1.5rem; }
+.stable-sample > .proof, .stable-sample > .specimen { margin: 0; }
+.layout-mirror { visibility: hidden; pointer-events: none; user-select: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181817;
+    --ink: #eceae4;
+    --muted: #bbb9b0;
+    --link: #92baff;
+    --rule: #555;
+    --paper: #232320;
+  }
+  .proof, .specimen, .tryline { font-palette: dark; }
+}
+@media (max-width: 36rem) {
+  body { margin: 1.5rem auto; }
+  .proof, .specimen { padding: .7rem; }
+}
+@media print {
+  :root { --bg: #fff; --ink: #222; --muted: #666; --rule: #ccc; --paper: #f6f6f6; }
+  .controls, .layout-mirror { display: none; }
+  .stable-sample { display: block; }
+  .proof, .specimen, .tryline { font-palette: light; }
+}
